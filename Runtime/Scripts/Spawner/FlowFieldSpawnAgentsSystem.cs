@@ -20,7 +20,7 @@ partial struct FlowFieldSpawnAgentsSystem : ISystem {
         foreach (var (spawnComponent, spawnRequestEntity) in SystemAPI.Query<SpawnRequest>().WithEntityAccess()) {
             for (int i = 0; i < spawnComponent.spawnQuantity; i++) {
                 Entity entity = ecb.Instantiate(spawner.AgentPrefab);
-                ecb.SetComponent(entity, LocalTransform.FromPosition(new Unity.Mathematics.float3(5, 2, 5 + i)));
+                ecb.SetComponent(entity, LocalTransform.FromPosition(new Unity.Mathematics.float3(10, 2, 5 + i)));
             }
 
             ecb.DestroyEntity(spawnRequestEntity);

@@ -1,8 +1,12 @@
 using Unity.Entities;
 using UnityEngine;
-
+using TMPro;
 public class SpawnRequestSender : MonoBehaviour
 {
+    [SerializeField] int spawnQuantity = 20;
+    int agentOnField;
+    [SerializeField] TextMeshProUGUI totalAgentOnFieldTextMesh;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +29,10 @@ public class SpawnRequestSender : MonoBehaviour
 
         // Create a lightweight entity with the SpawnRequest tag
         Entity requestEntity = entityManager.CreateEntity();
-        entityManager.AddComponentData(requestEntity, new SpawnRequest { spawnQuantity = 2 });
+        entityManager.AddComponentData(requestEntity, new SpawnRequest { spawnQuantity = spawnQuantity });
+
+        //UI
+        agentOnField += spawnQuantity;
+        totalAgentOnFieldTextMesh.text = "Agents on field " + agentOnField.ToString();
     }
 }

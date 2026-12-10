@@ -1,13 +1,15 @@
 ﻿# ECS Flow Field System (Unity 6.4)
 
-![Unity](https://shields.io)
-![ECS](https://shields.io)
+![Unity](https://img.shields.io/badge/-Unity-000000?style=flat-square&logo=unity&logoColor=white)
+
+### Architecture ECS
 
 A high-performance **Flow Field pathfinding system** built for **Unity ECS 6.4.0 (Unity 6.4)** using Dijkstra's algorithm. 
 
 It dynamically evaluates the entire terrain and handles crowd congestion around the destination by increasing cell traversal costs. The flow field automatically recalculates every **0.3 seconds** to adapt to moving units and changing environments.
 
-![Demo](ReleaseFIles/Wall.jpg)
+<img src="ReleaseFIles/Wall.jpg" width="600" alt="Demo">
+<img src="ReleaseFIles/DemoGif.gif" width="600" alt="Demo">
 ---
 
 ## ✨ Features
@@ -47,5 +49,34 @@ It dynamically evaluates the entire terrain and handles crowd congestion around 
 
 ---
 
+## 📊 Performance Benchmark
+
+### Test Results
+
+| Metric | Result |
+|:---|---:|
+| Active Agents | **5,300** |
+| Grid Dimensions | **50 × 25 × 50** |
+| Total Grid Cells | 62,500 |
+| Stable FPS | **70 FPS** |
+| Environment | Unity Editor |
+| Render Pipeline | URP |
+
+### Test Hardware
+
+| Component | Specification |
+|:---|:---|
+| GPU | NVIDIA GeForce RTX 4050 Laptop GPU |
+| CPU | AMD Ryzen 7 7735H |
+| RAM | 16 GB |
+| Storage | SSD |
+
+### Benchmark Summary
+
+- 5,300 agents simulated simultaneously.
+- 3D navigation grid: 50 × 25 × 50.
+- Stable performance of **70 FPS** in Unity Editor.
+- Tested using Universal Render Pipeline (URP).
+
 ## 📄 License
-[MIT](LICENSE) *(Replace with your preferred license)*
+[MIT](LICENSE) 
